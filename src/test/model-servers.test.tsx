@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { StudioProvider } from "@/components/studio/store";
 import { VideoModelControls } from "@/components/studio/video-controls";
-import { VIDEO_MODELS, videoCost, videoModelLabel } from "@/lib/studio";
+import { VIDEO_MODELS, videoCost, videoFamily, videoModelLabel } from "@/lib/studio";
 import { translate } from "@/lib/i18n";
 
 describe("manual server cards", () => {
@@ -24,6 +24,10 @@ describe("manual server cards", () => {
         }
       }
     }
+  });
+
+  it("the model filter shows a model with all of its servers and nothing else", () => {
+    expect(videoFamily("seedance-2.5").map((model) => model.id)).toEqual(["seedance-2.5", "seedance-2.5-server-2", "seedance-2.5-server-3"]);
   });
 
   it("manual maintenance affects only the chosen server card", () => {

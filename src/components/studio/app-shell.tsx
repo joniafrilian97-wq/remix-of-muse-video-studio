@@ -112,7 +112,7 @@ export function FilterChips<T extends string>({ value, onChange, options }: { va
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <button key={o.value} onClick={() => onChange(o.value)}
+        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
           className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${value === o.value ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}`}>
           {o.label}
         </button>

@@ -3,12 +3,12 @@ import { z } from "zod";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Check } from "lucide-react";
-import { PageHeader } from "@/components/studio/app-shell";
+import { PageHeader, FilterChips } from "@/components/studio/app-shell";
 import { ModelGlyph } from "@/components/studio/model-glyph";
 import { PromptBox, References, Choice, probeVideo, probeAudioDuration } from "@/components/studio/generator";
 import { Button } from "@/components/ui/button";
 import { useStudio } from "@/components/studio/store";
-import { VIDEO_MODELS, videoModelLabel, videoCost, videoDurationEnabled, checkRefs, checkModeRefs, REF_VIDEO_MAX_BYTES, REF_AUDIO_MAX_BYTES, type UserAsset, type VideoModeId } from "@/lib/studio";
+import { VIDEO_MODELS, videoModelLabel, videoCost, videoDurationEnabled, videoFamily, checkRefs, checkModeRefs, REF_VIDEO_MAX_BYTES, REF_AUDIO_MAX_BYTES, type UserAsset, type VideoModeId } from "@/lib/studio";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/video")({
@@ -62,6 +62,14 @@ function VideoGenerator() {
     setResChoice(nextRes);
     setDurChoice(m.durations.find((d) => videoDurationEnabled(nextControl, nextRes, d)) ?? m.durations[0]!);
   };
+  const [family, setFamily] = useState("all");
+  const filterModels = (id: string) => {
+    setFamily(id);
+    const members = videoFamily(id);
+    // Keep the settings panel on a card that is still visible.
+    if (members.some((m) => m.id === model.id)) return;
+    pick((members.find((m) => videoControls[m.id]?.enabled !== false) ?? members[0]!).id);
+  };
   const chooseMode = (id: VideoModeId) => {
     const nextMode = model.modes?.find((m) => m.id === id);
     if (!nextMode) return;
@@ -105,8 +113,9 @@ function VideoGenerator() {
       <PageHeader title={t("nav_video")} subtitle={t("video_sub")} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">
+          <FilterChips value={family} onChange={filterModels} options={[{ value: "all", label: t("all") }, ...VIDEO_MODELS.filter((m) => !m.server).map((m) => ({ value: m.id, label: m.name }))]} />
           <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {VIDEO_MODELS.map((m) => {
+            {videoFamily(family).map((m) => {
               const enabled = videoControls[m.id]?.enabled !== false;
               const isSelected = m.id === model.id && enabled;
               return (

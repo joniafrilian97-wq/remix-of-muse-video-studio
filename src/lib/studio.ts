@@ -198,6 +198,11 @@ export const VIDEO_MODELS: VideoModel[] = BASE_VIDEO_MODELS.flatMap((model) => [
   })),
 ]);
 
+// The model filter shows a base model together with all of its server cards.
+export function videoFamily(familyId: string): VideoModel[] {
+  return familyId === "all" ? VIDEO_MODELS : VIDEO_MODELS.filter((model) => (model.baseModelId ?? model.id) === familyId);
+}
+
 export function videoModelLabel(model: VideoModel, lang: Lang): string {
   return model.server ? `${model.name} · ${translate(lang, "server_number", { n: model.server })}` : model.name;
 }
