@@ -5,7 +5,7 @@ import { Logo } from "./logo";
 import { AuthDialog } from "./auth-dialog";
 import { useI18n, LANGS, LANG_META } from "@/lib/i18n";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Gift, Globe, Zap, VenetianMask, PersonStanding } from "lucide-react";
+import { Gift, Globe, Zap, VenetianMask, PersonStanding, Circle, CircleCheck } from "lucide-react";
 
 const NAV = [
   { to: "/", key: "nav_dashboard", icon: LayoutDashboard },
@@ -108,9 +108,22 @@ export function EmptyState({ icon: Icon, title, text, action }: { icon: typeof H
   );
 }
 
-export function FilterChips<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
+// An on/off filter that narrows whichever model chip is chosen.
+export function AvailableToggle({ pressed, onChange }: { pressed: boolean; onChange: (pressed: boolean) => void }) {
+  const { t } = useI18n();
+  return (
+    <button type="button" aria-pressed={pressed} onClick={() => onChange(!pressed)}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition-colors ${pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}`}>
+      {pressed ? <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" /> : <Circle className="h-3.5 w-3.5" aria-hidden="true" />}
+      {t("available")}
+    </button>
+  );
+}
+
+export function FilterChips<T extends string>({ value, onChange, options, lead }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; lead?: ReactNode }) {
   return (
     <div className="flex flex-wrap gap-2">
+      {lead}
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
           className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${value === o.value ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}`}>

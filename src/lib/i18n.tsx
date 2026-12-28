@@ -57,6 +57,7 @@ export const DICT = {
   n_results: ["{n} hasil tersimpan", "{n} results saved", "{n} hasil disimpan", "{n} نتيجة محفوظة", "已保存 {n} 个作品"],
   n_files: ["{n} file diunggah", "{n} files uploaded", "{n} fail dimuat naik", "{n} ملف مرفوع", "已上传 {n} 个文件"],
   prompt_upto: ["Prompt hingga {n} karakter", "Prompts up to {n} characters", "Prompt sehingga {n} aksara", "وصف حتى {n} حرف", "提示词最多 {n} 个字符"],
+  no_available: ["Tidak ada model yang tersedia.", "No models are available.", "Tiada model yang tersedia.", "لا توجد نماذج متاحة.", "没有可用的模型。"],
   available: ["Tersedia", "Available", "Tersedia", "متاح", "可用"],
   waiting_api: ["Menunggu API", "Waiting for API", "Menunggu API", "بانتظار الربط", "等待接入"],
   create_sub: ["Apa yang ingin kamu buat hari ini?", "What do you want to make today?", "Apa yang anda mahu cipta hari ini?", "ماذا تريد أن تنشئ اليوم؟", "今天想创作什么？"],

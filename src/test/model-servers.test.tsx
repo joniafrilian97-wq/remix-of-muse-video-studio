@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { StudioProvider } from "@/components/studio/store";
 import { VideoModelControls } from "@/components/studio/video-controls";
-import { VIDEO_MODELS, videoCost, videoFamily, videoModelLabel } from "@/lib/studio";
+import { VIDEO_MODELS, defaultVideoControls, videoCost, videoFamily, videoModelLabel, visibleMotionModels, visibleVideoModels } from "@/lib/studio";
 import { translate } from "@/lib/i18n";
 
 describe("manual server cards", () => {
@@ -28,6 +28,16 @@ describe("manual server cards", () => {
 
   it("the model filter shows a model with all of its servers and nothing else", () => {
     expect(videoFamily("seedance-2.5").map((model) => model.id)).toEqual(["seedance-2.5", "seedance-2.5-server-2", "seedance-2.5-server-3"]);
+  });
+
+  it("the Tersedia filter hides video and motion models that are under maintenance", () => {
+    const controls = defaultVideoControls();
+    controls["muse-2-server-2"]!.enabled = false;
+    expect(visibleVideoModels("muse-2", true, controls).map((model) => model.id)).toEqual(["muse-2", "muse-2-server-3"]);
+    expect(visibleVideoModels("muse-2", false, controls)).toHaveLength(3);
+    const motion = { "kling-3-pro": true, "kling-3-pro-server-2": false, "kling-3-pro-server-3": true };
+    expect(visibleMotionModels("kling-3-pro", true, true, motion).map((model) => model.id)).toEqual(["kling-3-pro", "kling-3-pro-server-3"]);
+    expect(visibleMotionModels("kling-3-pro", true, false, motion)).toEqual([]);
   });
 
   it("manual maintenance affects only the chosen server card", () => {

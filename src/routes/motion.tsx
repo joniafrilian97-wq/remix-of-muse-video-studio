@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Check } from "lucide-react";
-import { PageHeader, FilterChips } from "@/components/studio/app-shell";
+import { PageHeader, FilterChips, AvailableToggle } from "@/components/studio/app-shell";
 import { PromptBox, References, probeVideo } from "@/components/studio/generator";
 import { Button } from "@/components/ui/button";
-import { MOTION_CONTROL, motionCost, motionFamily, pickSingle, videoLengthOk, videoModelLabel, type UserAsset } from "@/lib/studio";
+import { MOTION_CONTROL, motionCost, motionFamily, visibleMotionModels, pickSingle, videoLengthOk, videoModelLabel, type UserAsset } from "@/lib/studio";
 import { useI18n } from "@/lib/i18n";
 import { useStudio } from "@/components/studio/store";
 import { MaintenanceNotice } from "@/components/studio/tool-controls";
@@ -23,7 +23,8 @@ function Motion() {
   const [image, setImage] = useState<UserAsset | null>(null);
   const [modelId, setModelId] = useState<string>(MOTION_CONTROL.models[0]!.id);
   const [family, setFamily] = useState("all");
-  const shown = motionFamily(family);
+  const [availableOnly, setAvailableOnly] = useState(false);
+  const shown = visibleMotionModels(family, availableOnly, motionEnabled, motionModels);
   const activeModel = shown.find((m) => m.id === modelId && motionModels[m.id] === true) ?? shown.find((m) => motionModels[m.id] === true);
   const activeModelId = activeModel?.id ?? null;
   const maintenance = !motionEnabled || !MOTION_CONTROL.models.some((m) => motionModels[m.id] === true);
@@ -62,8 +63,9 @@ function Motion() {
           <div>
             <p className="mb-2 text-xs text-muted-foreground">{t("model")}</p>
             <div className="mb-3">
-              <FilterChips value={family} onChange={filterModels} options={[{ value: "all", label: t("all") }, ...MOTION_CONTROL.models.filter((m) => !m.server).map((m) => ({ value: m.id, label: m.name }))]} />
+              <FilterChips value={family} onChange={filterModels} lead={<AvailableToggle pressed={availableOnly} onChange={setAvailableOnly} />} options={[{ value: "all", label: t("all") }, ...MOTION_CONTROL.models.filter((m) => !m.server).map((m) => ({ value: m.id, label: m.name }))]} />
             </div>
+            {shown.length === 0 && <p role="status" className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">{t("no_available")}</p>}
             <div className="grid auto-rows-fr gap-3 sm:grid-cols-2">
               {shown.map((m) => (
                 <button key={m.id} data-testid={`mc-model-${m.id}`} disabled={!motionEnabled || motionModels[m.id] !== true} aria-pressed={!maintenance && m.id === activeModelId} onClick={() => setModelId(m.id)}

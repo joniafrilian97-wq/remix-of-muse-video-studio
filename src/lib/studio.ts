@@ -203,6 +203,11 @@ export function videoFamily(familyId: string): VideoModel[] {
   return familyId === "all" ? VIDEO_MODELS : VIDEO_MODELS.filter((model) => (model.baseModelId ?? model.id) === familyId);
 }
 
+// Available means not under maintenance.
+export function visibleVideoModels(familyId: string, availableOnly: boolean, controls: VideoControls): VideoModel[] {
+  return videoFamily(familyId).filter((model) => !availableOnly || controls[model.id]?.enabled === true);
+}
+
 export function videoModelLabel(model: { name: string; server?: 2 | 3 }, lang: Lang): string {
   return model.server ? `${model.name} · ${translate(lang, "server_number", { n: model.server })}` : model.name;
 }
@@ -285,6 +290,10 @@ export const MOTION_CONTROL = {
 // The model filter shows a base model together with all of its server cards.
 export function motionFamily(familyId: string): MotionModel[] {
   return familyId === "all" ? MOTION_CONTROL.models : MOTION_CONTROL.models.filter((model) => (model.baseModelId ?? model.id) === familyId);
+}
+
+export function visibleMotionModels(familyId: string, availableOnly: boolean, toolEnabled: boolean, models: Record<string, boolean>): MotionModel[] {
+  return motionFamily(familyId).filter((model) => !availableOnly || (toolEnabled && models[model.id] === true));
 }
 
 export function motionCost(modelId: string): number {
