@@ -105,7 +105,7 @@ function VideoGenerator() {
       <PageHeader title={t("nav_video")} subtitle={t("video_sub")} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="grid auto-rows-fr grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
+          <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {VIDEO_MODELS.map((m) => {
               const enabled = videoControls[m.id]?.enabled !== false;
               const isSelected = m.id === model.id && enabled;
@@ -116,7 +116,7 @@ function VideoGenerator() {
                   aria-label={videoModelLabel(m, lang)}
                   aria-pressed={isSelected}
                   onClick={() => pick(m.id)}
-                  className={`relative min-w-0 overflow-hidden rounded-2xl border bg-card p-3 text-start sm:p-4 transition-all duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${isSelected ? "border-primary ring-2 ring-primary ring-inset shadow-md shadow-primary/10" : "border-border hover:border-silver"}`}
+                  className={`relative min-w-0 overflow-hidden rounded-2xl border bg-card p-4 text-start transition-all duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${isSelected ? "border-primary ring-2 ring-primary ring-inset shadow-md shadow-primary/10" : "border-border hover:border-silver"}`}
                 >
                   {m.cover && (
                     <>
@@ -128,15 +128,15 @@ function VideoGenerator() {
                   {isSelected && <div aria-hidden="true" className="pointer-events-none absolute inset-0 animate-model-sheen" />}
                   <div className="relative h-full">
                     <div className="flex min-w-0 items-start justify-between gap-2">
-                      <ModelGlyph glyph={m.glyph} icon={m.icon} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
+                      <ModelGlyph glyph={m.glyph} icon={m.icon} className="h-10 w-10 shrink-0" />
                       {isSelected && (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-1.5 py-1 sm:px-2 text-[10px] font-semibold text-primary-foreground shadow-sm">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold text-primary-foreground shadow-sm">
                           <Check className="h-3 w-3" aria-hidden="true" />{t("model_selected")}
                         </span>
                       )}
                     </div>
-                    <p className="mt-3 break-words text-sm font-medium sm:text-base">{videoModelLabel(m, lang)}</p>
-                    <p className={`break-words text-[11px] sm:text-xs ${m.cover ? "text-foreground" : "text-muted-foreground"}`}>{m.description[lang]}</p>
+                    <p className="mt-3 font-medium">{videoModelLabel(m, lang)}</p>
+                    <p className={`text-xs ${m.cover ? "text-foreground" : "text-muted-foreground"}`}>{m.description[lang]}</p>
                     {!enabled && (
                       <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-destructive">
                         <span className="h-1.5 w-1.5 rounded-full bg-destructive" aria-hidden="true" />
