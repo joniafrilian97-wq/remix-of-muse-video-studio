@@ -13,6 +13,16 @@ import muse2Icon from "@/assets/model-muse-2-icon.png.asset.json";
 import muse2Cover from "@/assets/model-muse-2-cover.png.asset.json";
 import serverTwoCover from "@/assets/model-server-two.png.asset.json";
 import serverThreeCover from "@/assets/model-server-three.png.asset.json";
+import shipCover from "@/assets/model-server-ship.webp.asset.json";
+import astronautCover from "@/assets/model-server-astronaut.webp.asset.json";
+import horseCover from "@/assets/model-server-horse.webp.asset.json";
+import ballerinaCover from "@/assets/model-server-ballerina.webp.asset.json";
+import jellyfishCover from "@/assets/model-server-jellyfish.webp.asset.json";
+import samuraiCover from "@/assets/model-server-samurai.webp.asset.json";
+import balloonsCover from "@/assets/model-server-balloons.webp.asset.json";
+import carCover from "@/assets/model-server-car.webp.asset.json";
+import dragonCover from "@/assets/model-server-dragon.webp.asset.json";
+import helicopterCover from "@/assets/model-server-helicopter.webp.asset.json";
 import { translate } from "./i18n";
 
 export type MediaKind = "video" | "image" | "audio";
@@ -151,6 +161,20 @@ const BASE_VIDEO_MODELS: VideoModel[] = [
   },
 ];
 
+// Own artwork per server card; a card not listed here still uses the shared Server 2 / Server 3 picture.
+const SERVER_COVERS: Record<string, string> = {
+  "seedance-2.5-server-2": shipCover.url,
+  "seedance-2.5-server-3": astronautCover.url,
+  "seedance-2.5-flash-server-2": horseCover.url,
+  "seedance-2.5-flash-server-3": ballerinaCover.url,
+  "black-falcon-server-2": jellyfishCover.url,
+  "black-falcon-server-3": samuraiCover.url,
+  "black-falcon-prime-server-2": balloonsCover.url,
+  "black-falcon-prime-server-3": carCover.url,
+  "wan-3.0-server-2": dragonCover.url,
+  "wan-3.0-server-3": helicopterCover.url,
+};
+
 // Each additional card has its own control key; capabilities and prices come from its base model.
 export const VIDEO_MODELS: VideoModel[] = BASE_VIDEO_MODELS.flatMap((model) => [
   model,
@@ -159,7 +183,7 @@ export const VIDEO_MODELS: VideoModel[] = BASE_VIDEO_MODELS.flatMap((model) => [
     id: `${model.id}-server-${server}`,
     baseModelId: model.id,
     server,
-    cover: server === 2 ? serverTwoCover.url : serverThreeCover.url,
+    cover: SERVER_COVERS[`${model.id}-server-${server}`] ?? (server === 2 ? serverTwoCover.url : serverThreeCover.url),
     videoCoverPosition: "75% 50%",
   })),
 ]);
