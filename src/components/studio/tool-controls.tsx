@@ -1,6 +1,6 @@
 import { Switch } from "@/components/ui/switch";
 import { useI18n } from "@/lib/i18n";
-import { MOTION_CONTROL, videoModelLabel } from "@/lib/studio";
+import { GENJUTSU, MOTION_CONTROL, videoModelLabel } from "@/lib/studio";
 import { useStudio } from "./store";
 
 export function MaintenanceNotice() {
@@ -23,10 +23,14 @@ function Control({ name, enabled, onChange }: { name: string; enabled: boolean; 
 
 export function ToolMaintenanceControls() {
   const { t, lang } = useI18n();
-  const { genjutsuEnabled, motionEnabled, motionModels, setGenjutsuEnabled, setMotionEnabled, setMotionModelEnabled } = useStudio();
+  const { genjutsuEnabled, genjutsuServers, motionEnabled, motionModels, setGenjutsuEnabled, setGenjutsuServerEnabled, setMotionEnabled, setMotionModelEnabled } = useStudio();
   return (
     <>
-        <div className="h-fit rounded-2xl border border-border bg-card p-4"><Control name={t("nav_genjutsu")} enabled={genjutsuEnabled} onChange={setGenjutsuEnabled} /></div>
+        <div className="h-fit space-y-3 rounded-2xl border border-border bg-card p-4">
+          <Control name={t("nav_genjutsu")} enabled={genjutsuEnabled} onChange={setGenjutsuEnabled} />
+          <p className="text-xs text-muted-foreground">{t("server")}</p>
+          {GENJUTSU.servers.map((server) => <Control key={server} name={`${GENJUTSU.name} · ${t("server_number", { n: server })}`} enabled={genjutsuServers[server] === true} onChange={(enabled) => setGenjutsuServerEnabled(server, enabled)} />)}
+        </div>
         <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
           <Control name={t("nav_motion")} enabled={motionEnabled} onChange={setMotionEnabled} />
           <p className="text-xs text-muted-foreground">{t("model")}</p>

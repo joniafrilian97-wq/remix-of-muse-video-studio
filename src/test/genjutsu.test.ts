@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GENJUTSU, genjutsuCost, genjutsuVideoOk, ratioLabel, roomFor } from "@/lib/studio";
+import { GENJUTSU, genjutsuCost, genjutsuVideoOk, pickGenjutsuServer, ratioLabel, roomFor } from "@/lib/studio";
 
 describe("Genjutsu limits", () => {
   it("accepts a reference video up to 30.00 seconds and no longer", () => {
@@ -23,6 +23,15 @@ describe("Genjutsu limits", () => {
   it("costs a flat 400 credits at 720p and 500 at 1080p", () => {
     expect(genjutsuCost("720p")).toBe(400);
     expect(genjutsuCost("1080p")).toBe(500);
+  });
+  it("provides Server 1 to Server 3", () => {
+    expect(GENJUTSU.servers).toEqual([1, 2, 3]);
+  });
+  it("never uses a server that is under maintenance", () => {
+    expect(pickGenjutsuServer(2, true, { 1: true, 2: true, 3: true })).toBe(2);
+    expect(pickGenjutsuServer(2, true, { 1: true, 2: false, 3: true })).toBe(1);
+    expect(pickGenjutsuServer(1, true, { 1: false, 2: false, 3: false })).toBeNull();
+    expect(pickGenjutsuServer(1, false, { 1: true, 2: true, 3: true })).toBeNull();
   });
   it("names the ratio of the reference video", () => {
     expect(ratioLabel(1280, 720)).toBe("16:9");

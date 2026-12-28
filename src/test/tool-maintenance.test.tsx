@@ -5,8 +5,8 @@ import { ToolMaintenanceControls } from "@/components/studio/tool-controls";
 import { MOTION_CONTROL, videoModelLabel } from "@/lib/studio";
 
 function State() {
-  const { genjutsuEnabled, motionEnabled, motionModels } = useStudio();
-  return <output data-testid="state">{JSON.stringify({ genjutsuEnabled, motionEnabled, motionModels })}</output>;
+  const { genjutsuEnabled, genjutsuServers, motionEnabled, motionModels } = useStudio();
+  return <output data-testid="state">{JSON.stringify({ genjutsuEnabled, genjutsuServers, motionEnabled, motionModels })}</output>;
 }
 
 function setup() {
@@ -18,6 +18,12 @@ describe("tool maintenance", () => {
     setup();
     fireEvent.click(screen.getByRole("switch", { name: "Aktifkan atau matikan Genjutsu" }));
     expect(JSON.parse(screen.getByTestId("state").textContent!)).toMatchObject({ genjutsuEnabled: false, motionEnabled: true });
+  });
+
+  it("each Genjutsu server can be disabled on its own", () => {
+    setup();
+    fireEvent.click(screen.getByRole("switch", { name: "Aktifkan atau matikan Genjutsu · Server 2" }));
+    expect(JSON.parse(screen.getByTestId("state").textContent!)).toMatchObject({ genjutsuEnabled: true, genjutsuServers: { 1: true, 2: false, 3: true } });
   });
 
   it("global Motion Control maintenance preserves individual model flags when reopened", () => {

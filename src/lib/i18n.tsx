@@ -51,6 +51,7 @@ export const DICT = {
   tools: ["Alat kreatif", "Creative tools", "Alat kreatif", "أدوات الإبداع", "创作工具"],
   models: ["Model video", "Video models", "Model video", "نماذج الفيديو", "视频模型"],
   model_selected: ["Terpilih", "Selected", "Dipilih", "محدد", "已选择"],
+  server: ["Server", "Server", "Pelayan", "الخادم", "服务器"],
   server_number: ["Server {n}", "Server {n}", "Pelayan {n}", "الخادم {n}", "服务器 {n}"],
   tool_video_text: ["Teks & gambar jadi video sinematik", "Turn text and images into cinematic video", "Teks & imej menjadi video sinematik", "حوّل النص والصور إلى فيديو سينمائي", "将文字和图片变成电影感视频"],
   soon: ["Segera hadir", "Coming soon", "Akan datang", "قريبًا", "即将推出"],

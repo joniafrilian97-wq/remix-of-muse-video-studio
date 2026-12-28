@@ -245,6 +245,8 @@ export const GENJUTSU = {
   maxVideoSeconds: 30,
   maxImages: 10,
   maxPromptChars: 10000,
+  // Each server has its own ON/OFF flag; limits and prices are the same on all of them.
+  servers: [1, 2, 3],
   resolutions: [
     { id: "720p", credits: 400 },
     { id: "1080p", credits: 500 },
@@ -253,6 +255,12 @@ export const GENJUTSU = {
 
 export function genjutsuCost(resolution: string): number {
   return GENJUTSU.resolutions.find((r) => r.id === resolution)?.credits ?? 0;
+}
+
+// Keeps the chosen server while it is on, otherwise the first one that is; null when none can be used.
+export function pickGenjutsuServer(chosen: number, toolEnabled: boolean, servers: Record<number, boolean>): number | null {
+  if (!toolEnabled) return null;
+  return servers[chosen] === true ? chosen : GENJUTSU.servers.find((server) => servers[server] === true) ?? null;
 }
 
 export function videoLengthOk(seconds: number, max: number): boolean {

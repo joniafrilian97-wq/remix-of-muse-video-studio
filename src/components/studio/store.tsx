@@ -1,11 +1,13 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { defaultVideoControls, MOTION_CONTROL, type GalleryItem, type UserAsset, type VideoControls } from "@/lib/studio";
+import { defaultVideoControls, GENJUTSU, MOTION_CONTROL, type GalleryItem, type UserAsset, type VideoControls } from "@/lib/studio";
 
 type Store = {
   gallery: GalleryItem[];
   assets: UserAsset[];
   videoControls: VideoControls;
   genjutsuEnabled: boolean;
+  genjutsuServers: Record<number, boolean>;
+  setGenjutsuServerEnabled: (server: number, enabled: boolean) => void;
   motionEnabled: boolean;
   motionModels: Record<string, boolean>;
   setGenjutsuEnabled: (enabled: boolean) => void;
@@ -27,6 +29,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   const [assets, setAssets] = useState<UserAsset[]>([]);
   const [videoControls, setVideoControls] = useState<VideoControls>(defaultVideoControls);
   const [genjutsuEnabled, setGenjutsuEnabled] = useState(true);
+  const [genjutsuServers, setGenjutsuServers] = useState<Record<number, boolean>>(() => Object.fromEntries(GENJUTSU.servers.map((server) => [server, true])));
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [motionModels, setMotionModels] = useState<Record<string, boolean>>(() => Object.fromEntries(MOTION_CONTROL.models.map((model) => [model.id, true])));
   const value: Store = {
@@ -34,6 +37,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     assets,
     videoControls,
     genjutsuEnabled, motionEnabled, motionModels, setGenjutsuEnabled, setMotionEnabled,
+    genjutsuServers,
+    setGenjutsuServerEnabled: (server, enabled) => setGenjutsuServers((current) => current[server] === undefined ? current : { ...current, [server]: enabled }),
     setMotionModelEnabled: (id, enabled) => setMotionModels((current) => current[id] === undefined ? current : { ...current, [id]: enabled }),
     toggleFavorite: (id) => setGallery((g) => g.map((i) => (i.id === id ? { ...i, favorite: !i.favorite } : i))),
     removeGallery: (id) => setGallery((g) => g.filter((i) => i.id !== id)),
