@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { LayoutDashboard, Sparkles, Clapperboard, ImageIcon, GalleryHorizontalEnd, FolderOpen, Heart, CreditCard, Settings, CircleChevronLeft, PanelRight, KeyRound } from "lucide-react";
-import { Logo } from "./logo";
+import { Logo, Wordmark } from "./logo";
 import { AuthDialog } from "./auth-dialog";
 import { useI18n, LANGS, LANG_META } from "@/lib/i18n";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -50,10 +50,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-background/80 px-4 backdrop-blur md:px-8">
-          <span className="logo-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px]">
-            <Logo className="h-8 w-8" />
-          </span>
-          <span className="text-sm font-semibold tracking-[0.2em]">AIVERSEART</span>
+          <Logo className="h-9 w-9 shrink-0" />
+          <Wordmark />
           <div className="ms-auto flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger aria-label={t("lang_aria")} className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground">

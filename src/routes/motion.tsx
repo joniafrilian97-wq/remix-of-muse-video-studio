@@ -11,7 +11,7 @@ import { useStudio } from "@/components/studio/store";
 import { MaintenanceNotice } from "@/components/studio/tool-controls";
 
 export const Route = createFileRoute("/motion")({
-  head: () => ({ meta: [{ title: "Motion Control — AIVERSEART" }, { name: "description", content: "Buat karakter di foto referensi mengikuti gerakan karakter di video referensi." }, { property: "og:title", content: "Motion Control — AIVERSEART" }, { property: "og:description", content: "Foto referensi mengikuti gerakan video referensi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Motion Control — AFA Tech" }, { name: "description", content: "Buat karakter di foto referensi mengikuti gerakan karakter di video referensi." }, { property: "og:title", content: "Motion Control — AFA Tech" }, { property: "og:description", content: "Foto referensi mengikuti gerakan video referensi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Motion,
 });
 

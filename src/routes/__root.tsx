@@ -87,14 +87,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AIVERSEART — AI Creative Studio" },
+      { title: "AFA Tech — AI Creative Studio" },
       { name: "description", content: "Create Beyond Imagination. Studio AI untuk video dan gambar." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "AIVERSEART — AI Creative Studio" },
+      { name: "author", content: "AFA Tech" },
+      { property: "og:title", content: "AFA Tech — AI Creative Studio" },
       { property: "og:description", content: "Create Beyond Imagination. Studio AI untuk video dan gambar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -103,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700&display=swap" },
     ],
   }),
   shellComponent: RootShell,

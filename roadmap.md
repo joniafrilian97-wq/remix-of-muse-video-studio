@@ -28,3 +28,5 @@
 - [ ] Konfirmasi: harga Motion Control tetap per video atau per detik
 
 - [x] Batas referensi Seedance/Falcon: jumlah gambar, format, ukuran, durasi media dan durasi generasi.
+- [x] Ganti nama jadi AFA Tech + logo baru; link affiliate mengikuti alamat website
+- [ ] Alamat website (domain) dipasang sendiri oleh pemilik

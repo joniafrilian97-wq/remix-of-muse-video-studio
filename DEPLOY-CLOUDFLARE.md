@@ -1,4 +1,4 @@
-# AIVERSEART — panduan migrasi ke Cloudflare tanpa Lovable
+# AFA Tech — panduan migrasi ke Cloudflare tanpa Lovable
 
 Dokumen serah-terima untuk pemilik dan Muse AI. Dicatat pada 12 Desember 2026; periksa kembali kode dan dokumentasi resmi ketika migrasi benar-benar dilakukan.
 
@@ -120,7 +120,7 @@ Uji URL `workers.dev` dahulu, kemudian hubungkan domain milik pemilik setelah me
 ## 5. Instruksi siap salin untuk Muse AI
 
 ```text
-Saya ingin memigrasikan AIVERSEART dari pengembangan Lovable ke Cloudflare
+Saya ingin memigrasikan AFA Tech dari pengembangan Lovable ke Cloudflare
 Workers + Static Assets, tanpa layanan atau dependensi build/runtime Lovable.
 
 Baca DEPLOY-CLOUDFLARE.md, README.md, AGENTS.md, package.json, vite.config.ts,

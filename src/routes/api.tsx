@@ -5,10 +5,10 @@ import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/api")({
   head: () => ({ meta: [
-    { title: "API — AIVERSEART" },
-    { name: "description", content: "Dokumentasi dan panduan koneksi API key AIVERSEART. Panduan segera hadir." },
-    { property: "og:title", content: "API — AIVERSEART" },
-    { property: "og:description", content: "Dokumentasi dan panduan koneksi API key AIVERSEART." },
+    { title: "API — AFA Tech" },
+    { name: "description", content: "Dokumentasi dan panduan koneksi API key AFA Tech. Panduan segera hadir." },
+    { property: "og:title", content: "API — AFA Tech" },
+    { property: "og:description", content: "Dokumentasi dan panduan koneksi API key AFA Tech." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

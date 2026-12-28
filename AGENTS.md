@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## AIVERSEART
+## AFA Tech
 - Desktop branding lives in AppShell's content header; sidebar toggles stay at the top and active links use sidebar-primary contrast tokens in both widths so navigation remains clear.
 - The API route is documentation-only until the owner provides connection instructions; never fabricate keys or connection endpoints.
 - ReferenceCards provides opt-in previews; Video Generator sorts attachments stably by image/video/audio before numbering each kind, so later images precede videos. Asset picker thumbnails use fixed aspect-ratio containers with positioned media to prevent intrinsic image heights overlapping mobile grid rows.

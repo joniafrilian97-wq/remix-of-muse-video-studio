@@ -8,7 +8,7 @@ import imgMotion from "@/assets/tool-motion.jpg.asset.json";
 import imgImage from "@/assets/tool-image.jpg.asset.json";
 
 export const Route = createFileRoute("/create")({
-  head: () => ({ meta: [{ title: "Create — AIVERSEART" }, { name: "description", content: "Pilih jenis karya yang ingin dibuat." }, { property: "og:title", content: "Create — AIVERSEART" }, { property: "og:description", content: "Pilih video atau gambar." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Create — AFA Tech" }, { name: "description", content: "Pilih jenis karya yang ingin dibuat." }, { property: "og:title", content: "Create — AFA Tech" }, { property: "og:description", content: "Pilih video atau gambar." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Create,
 });
 

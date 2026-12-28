@@ -13,7 +13,7 @@ import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/video")({
   validateSearch: z.object({ prompt: z.string().optional(), model: z.string().optional() }),
-  head: () => ({ meta: [{ title: "Video Generator — AIVERSEART" }, { name: "description", content: "Buat video AI dengan Seedance, HappyWan, Wan 3.0, Gemini Omni 1.2 Flash, dan Muse 2." }, { property: "og:title", content: "Video Generator — AIVERSEART" }, { property: "og:description", content: "Buat video AI dengan pilihan model, resolusi, dan durasi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Video Generator — AFA Tech" }, { name: "description", content: "Buat video AI dengan Seedance, HappyWan, Wan 3.0, Gemini Omni 1.2 Flash, dan Muse 2." }, { property: "og:title", content: "Video Generator — AFA Tech" }, { property: "og:description", content: "Buat video AI dengan pilihan model, resolusi, dan durasi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: VideoGenerator,
 });
 

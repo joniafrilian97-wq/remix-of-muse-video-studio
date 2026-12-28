@@ -7,7 +7,7 @@ import type { UserAsset } from "@/lib/studio";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/image")({
-  head: () => ({ meta: [{ title: "Image Generator — AIVERSEART" }, { name: "description", content: "Pembuat gambar AI Aiverseart, segera hadir." }, { property: "og:title", content: "Image Generator — AIVERSEART" }, { property: "og:description", content: "Segera hadir." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Image Generator — AFA Tech" }, { name: "description", content: "Pembuat gambar AI AFA Tech, segera hadir." }, { property: "og:title", content: "Image Generator — AFA Tech" }, { property: "og:description", content: "Segera hadir." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: ImageGenerator,
 });
 

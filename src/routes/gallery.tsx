@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n";
 import { filterGallery, type GalleryFilter, type SortOrder } from "@/lib/studio";
 
 export const Route = createFileRoute("/gallery")({
-  head: () => ({ meta: [{ title: "Galeri — AIVERSEART" }, { name: "description", content: "Semua video dan gambar hasil generate." }, { property: "og:title", content: "Galeri — AIVERSEART" }, { property: "og:description", content: "Hasil karya AI kamu." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Galeri — AFA Tech" }, { name: "description", content: "Semua video dan gambar hasil generate." }, { property: "og:title", content: "Galeri — AFA Tech" }, { property: "og:description", content: "Hasil karya AI kamu." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Gallery,
 });
 

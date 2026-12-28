@@ -6,7 +6,7 @@ import { useStudio } from "@/components/studio/store";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/favorites")({
-  head: () => ({ meta: [{ title: "Favorit — AIVERSEART" }, { name: "description", content: "Karya favoritmu." }, { property: "og:title", content: "Favorit — AIVERSEART" }, { property: "og:description", content: "Karya favoritmu." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Favorit — AFA Tech" }, { name: "description", content: "Karya favoritmu." }, { property: "og:title", content: "Favorit — AFA Tech" }, { property: "og:description", content: "Karya favoritmu." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Favorites,
 });
 

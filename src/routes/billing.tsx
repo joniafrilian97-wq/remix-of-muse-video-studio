@@ -6,7 +6,7 @@ import { CREDIT_PACKS } from "@/lib/studio";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/billing")({
-  head: () => ({ meta: [{ title: "Top up Kredit — AIVERSEART" }, { name: "description", content: "Pilih paket kredit untuk membuat video dan gambar AI." }, { property: "og:title", content: "Top up Kredit — AIVERSEART" }, { property: "og:description", content: "Pilih paket kredit AIVERSEART." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Top up Kredit — AFA Tech" }, { name: "description", content: "Pilih paket kredit untuk membuat video dan gambar AI." }, { property: "og:title", content: "Top up Kredit — AFA Tech" }, { property: "og:description", content: "Pilih paket kredit AFA Tech." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Billing,
 });
 

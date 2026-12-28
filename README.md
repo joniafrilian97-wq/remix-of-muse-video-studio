@@ -1,4 +1,4 @@
-# Aiverseart Creative Vault
+# AFA Tech
 
 ## Panduan deploy mandiri tanpa Lovable
 

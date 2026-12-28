@@ -11,7 +11,7 @@ import { useStudio } from "@/components/studio/store";
 import { MaintenanceNotice } from "@/components/studio/tool-controls";
 
 export const Route = createFileRoute("/genjutsu")({
-  head: () => ({ meta: [{ title: "Genjutsu — AIVERSEART" }, { name: "description", content: "Ganti karakter di dalam video referensi dengan karakter pilihanmu." }, { property: "og:title", content: "Genjutsu — AIVERSEART" }, { property: "og:description", content: "Ganti karakter di video referensi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Genjutsu — AFA Tech" }, { name: "description", content: "Ganti karakter di dalam video referensi dengan karakter pilihanmu." }, { property: "og:title", content: "Genjutsu — AFA Tech" }, { property: "og:description", content: "Ganti karakter di video referensi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Genjutsu,
 });
 

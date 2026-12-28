@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n";
 import { expiry, kindFromMime, type MediaKind, type UserAsset } from "@/lib/studio";
 
 export const Route = createFileRoute("/aset")({
-  head: () => ({ meta: [{ title: "Aset — AIVERSEART" }, { name: "description", content: "File video, gambar, dan audio yang kamu unggah." }, { property: "og:title", content: "Aset — AIVERSEART" }, { property: "og:description", content: "File unggahanmu." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Aset — AFA Tech" }, { name: "description", content: "File video, gambar, dan audio yang kamu unggah." }, { property: "og:title", content: "Aset — AFA Tech" }, { property: "og:description", content: "File unggahanmu." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Assets,
 });
 

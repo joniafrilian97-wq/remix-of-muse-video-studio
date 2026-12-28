@@ -14,7 +14,7 @@ import imgAssets from "@/assets/tool-assets.jpg.asset.json";
 import heroBg from "@/assets/auth-bg.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "AIVERSEART — Create Beyond Imagination" }, { name: "description", content: "Aiverseart Studio: buat video dan gambar dengan AI." }, { property: "og:title", content: "AIVERSEART Studio" }, { property: "og:description", content: "Create Beyond Imagination." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "AFA Tech — Create Beyond Imagination" }, { name: "description", content: "AFA Tech Studio: buat video dan gambar dengan AI." }, { property: "og:title", content: "AFA Tech Studio" }, { property: "og:description", content: "Create Beyond Imagination." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Dashboard,
 });
 

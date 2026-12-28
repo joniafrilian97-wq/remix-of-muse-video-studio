@@ -1,17 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Copy, Gift, Users, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/studio/app-shell";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/affiliate")({
-  head: () => ({ meta: [{ title: "Affiliate — AIVERSEART" }, { name: "description", content: "Ajak teman ke AIVERSEART dan dapatkan komisi." }, { property: "og:title", content: "Affiliate — AIVERSEART" }, { property: "og:description", content: "Ajak teman dan dapatkan komisi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Affiliate — AFA Tech" }, { name: "description", content: "Ajak teman ke AFA Tech dan dapatkan komisi." }, { property: "og:title", content: "Affiliate — AFA Tech" }, { property: "og:description", content: "Ajak teman dan dapatkan komisi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Affiliate,
 });
 
 function Affiliate() {
   const { t } = useI18n();
-  const link = "aiverseart.com/?ref=—";
+  // The link follows whatever address the site is opened on, so the owner's own domain needs no edit here.
+  const [host, setHost] = useState("");
+  useEffect(() => setHost(window.location.host), []);
+  const link = `${host}/?ref=—`;
   const stats = [{ icon: Users, label: t("aff_invited"), value: "0" }, { icon: Gift, label: t("aff_bonus"), value: "0" }, { icon: Wallet, label: t("aff_commission"), value: "Rp0" }];
   const steps = [t("aff_s1"), t("aff_s2"), t("aff_s3")];
   return (

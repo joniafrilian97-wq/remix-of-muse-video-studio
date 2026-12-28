@@ -5,7 +5,7 @@ import { VideoModelControls } from "@/components/studio/video-controls";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/settings")({
-  head: () => ({ meta: [{ title: "Settings — AIVERSEART" }, { name: "description", content: "Atur status maintenance model video serta pilihan resolusi dan durasi untuk pengguna." }, { property: "og:title", content: "Settings — AIVERSEART" }, { property: "og:description", content: "Kendali model video dan pengaturan akun AIVERSEART." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Settings — AFA Tech" }, { name: "description", content: "Atur status maintenance model video serta pilihan resolusi dan durasi untuk pengguna." }, { property: "og:title", content: "Settings — AFA Tech" }, { property: "og:description", content: "Kendali model video dan pengaturan akun AFA Tech." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: SettingsPage,
 });
 
