@@ -11,8 +11,6 @@ import geminiCover from "@/assets/model-gemini-omni.jpg.asset.json";
 import seedanceFlashCover from "@/assets/model-seedance-flash-cheetah.jpg.asset.json";
 import muse2Icon from "@/assets/model-muse-2-icon.png.asset.json";
 import muse2Cover from "@/assets/model-muse-2-cover.png.asset.json";
-import serverTwoCover from "@/assets/model-server-two.png.asset.json";
-import serverThreeCover from "@/assets/model-server-three.png.asset.json";
 import shipCover from "@/assets/model-server-ship.webp.asset.json";
 import astronautCover from "@/assets/model-server-astronaut.webp.asset.json";
 import horseCover from "@/assets/model-server-horse.webp.asset.json";
@@ -23,6 +21,12 @@ import balloonsCover from "@/assets/model-server-balloons.webp.asset.json";
 import carCover from "@/assets/model-server-car.webp.asset.json";
 import dragonCover from "@/assets/model-server-dragon.webp.asset.json";
 import helicopterCover from "@/assets/model-server-helicopter.webp.asset.json";
+import icebergCover from "@/assets/model-server-iceberg.webp.asset.json";
+import clockworkCover from "@/assets/model-server-clockwork.webp.asset.json";
+import mushroomsCover from "@/assets/model-server-mushrooms.webp.asset.json";
+import templeCover from "@/assets/model-server-temple.webp.asset.json";
+import waterfallCover from "@/assets/model-server-waterfall.webp.asset.json";
+import perfumeCover from "@/assets/model-server-perfume.webp.asset.json";
 import { translate } from "./i18n";
 
 export type MediaKind = "video" | "image" | "audio";
@@ -161,7 +165,7 @@ const BASE_VIDEO_MODELS: VideoModel[] = [
   },
 ];
 
-// Own artwork per server card; a card not listed here still uses the shared Server 2 / Server 3 picture.
+// Own artwork per server card; a card not listed here falls back to its base model picture.
 const SERVER_COVERS: Record<string, string> = {
   "seedance-2.5-server-2": shipCover.url,
   "seedance-2.5-server-3": astronautCover.url,
@@ -173,6 +177,12 @@ const SERVER_COVERS: Record<string, string> = {
   "black-falcon-prime-server-3": carCover.url,
   "wan-3.0-server-2": dragonCover.url,
   "wan-3.0-server-3": helicopterCover.url,
+  "wan-3.0-prime-server-2": icebergCover.url,
+  "wan-3.0-prime-server-3": clockworkCover.url,
+  "gemini-omni-1.2-flash-server-2": mushroomsCover.url,
+  "gemini-omni-1.2-flash-server-3": templeCover.url,
+  "muse-2-server-2": waterfallCover.url,
+  "muse-2-server-3": perfumeCover.url,
 };
 
 // Each additional card has its own control key; capabilities and prices come from its base model.
@@ -183,7 +193,7 @@ export const VIDEO_MODELS: VideoModel[] = BASE_VIDEO_MODELS.flatMap((model) => [
     id: `${model.id}-server-${server}`,
     baseModelId: model.id,
     server,
-    cover: SERVER_COVERS[`${model.id}-server-${server}`] ?? (server === 2 ? serverTwoCover.url : serverThreeCover.url),
+    ...(SERVER_COVERS[`${model.id}-server-${server}`] ? { cover: SERVER_COVERS[`${model.id}-server-${server}`]! } : {}),
     videoCoverPosition: "75% 50%",
   })),
 ]);
