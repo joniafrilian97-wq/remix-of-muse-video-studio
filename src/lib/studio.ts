@@ -203,7 +203,7 @@ export function videoFamily(familyId: string): VideoModel[] {
   return familyId === "all" ? VIDEO_MODELS : VIDEO_MODELS.filter((model) => (model.baseModelId ?? model.id) === familyId);
 }
 
-export function videoModelLabel(model: VideoModel, lang: Lang): string {
+export function videoModelLabel(model: { name: string; server?: 2 | 3 }, lang: Lang): string {
   return model.server ? `${model.name} · ${translate(lang, "server_number", { n: model.server })}` : model.name;
 }
 
@@ -261,18 +261,31 @@ export function genjutsuVideoOk(seconds: number): boolean {
 // Motion Control makes the character in one photo follow the movement in one reference video.
 // Its models, limits and prices live only here. Credits are a flat price per video.
 // Descriptions are placeholders until the owner confirms them.
+export type MotionModel = { id: string; name: string; baseModelId?: string; server?: 2 | 3; credits: number; available: boolean; description: Record<Lang, string> };
+
+const BASE_MOTION_MODELS: MotionModel[] = [
+  { id: "kling-2.6-standard", name: "Kling 2.6 Standard", credits: 200, available: false, description: { id: "Transfer gerakan yang stabil dan efisien untuk kebutuhan harian.", en: "Stable, efficient motion transfer for everyday work.", ms: "Pemindahan gerakan yang stabil dan cekap untuk kegunaan harian.", ar: "نقل حركة ثابت وفعّال للاستخدام اليومي.", zh: "稳定高效的动作迁移，适合日常创作。" } },
+  { id: "kling-2.6-pro", name: "Kling 2.6 Pro", credits: 300, available: false, description: { id: "Gerakan lebih halus dengan detail wajah dan tangan yang lebih tajam.", en: "Smoother motion with sharper face and hand detail.", ms: "Gerakan lebih lancar dengan perincian wajah dan tangan yang lebih tajam.", ar: "حركة أكثر سلاسة مع تفاصيل أدق للوجه واليدين.", zh: "动作更流畅，面部与手部细节更清晰。" } },
+  { id: "kling-3-standard", name: "Kling 3 Standard", credits: 250, available: false, description: { id: "Generasi terbaru dengan gerakan yang lebih natural.", en: "The latest generation, with more natural movement.", ms: "Generasi terbaharu dengan gerakan yang lebih semula jadi.", ar: "أحدث جيل بحركة أكثر طبيعية.", zh: "新一代模型，动作更自然。" } },
+  { id: "kling-3-pro", name: "Kling 3 Pro", credits: 350, available: false, description: { id: "Kualitas tertinggi: gerakan presisi dan karakter yang paling konsisten.", en: "Top quality: precise motion and the most consistent character.", ms: "Kualiti tertinggi: gerakan tepat dan watak paling konsisten.", ar: "أعلى جودة: حركة دقيقة وأفضل ثبات للشخصية.", zh: "最高画质：动作精准，角色一致性最佳。" } },
+];
+
 export const MOTION_CONTROL = {
   name: "Motion Control",
   maxVideoSeconds: 30,
   maxImages: 1,
   maxPromptChars: 10000,
-  models: [
-    { id: "kling-2.6-standard", name: "Kling 2.6 Standard", credits: 200, available: false, description: { id: "Transfer gerakan yang stabil dan efisien untuk kebutuhan harian.", en: "Stable, efficient motion transfer for everyday work.", ms: "Pemindahan gerakan yang stabil dan cekap untuk kegunaan harian.", ar: "نقل حركة ثابت وفعّال للاستخدام اليومي.", zh: "稳定高效的动作迁移，适合日常创作。" } },
-    { id: "kling-2.6-pro", name: "Kling 2.6 Pro", credits: 300, available: false, description: { id: "Gerakan lebih halus dengan detail wajah dan tangan yang lebih tajam.", en: "Smoother motion with sharper face and hand detail.", ms: "Gerakan lebih lancar dengan perincian wajah dan tangan yang lebih tajam.", ar: "حركة أكثر سلاسة مع تفاصيل أدق للوجه واليدين.", zh: "动作更流畅，面部与手部细节更清晰。" } },
-    { id: "kling-3-standard", name: "Kling 3 Standard", credits: 250, available: false, description: { id: "Generasi terbaru dengan gerakan yang lebih natural.", en: "The latest generation, with more natural movement.", ms: "Generasi terbaharu dengan gerakan yang lebih semula jadi.", ar: "أحدث جيل بحركة أكثر طبيعية.", zh: "新一代模型，动作更自然。" } },
-    { id: "kling-3-pro", name: "Kling 3 Pro", credits: 350, available: false, description: { id: "Kualitas tertinggi: gerakan presisi dan karakter yang paling konsisten.", en: "Top quality: precise motion and the most consistent character.", ms: "Kualiti tertinggi: gerakan tepat dan watak paling konsisten.", ar: "أعلى جودة: حركة دقيقة وأفضل ثبات للشخصية.", zh: "最高画质：动作精准，角色一致性最佳。" } },
-  ] satisfies { id: string; name: string; credits: number; available: boolean; description: Record<Lang, string> }[],
+  // Each server card has its own ON/OFF flag; price and description come from its base model.
+  models: BASE_MOTION_MODELS.flatMap((model): MotionModel[] => [
+    model,
+    ...([2, 3] as const).map((server): MotionModel => ({ ...model, id: `${model.id}-server-${server}`, baseModelId: model.id, server })),
+  ]),
 } as const;
+
+// The model filter shows a base model together with all of its server cards.
+export function motionFamily(familyId: string): MotionModel[] {
+  return familyId === "all" ? MOTION_CONTROL.models : MOTION_CONTROL.models.filter((model) => (model.baseModelId ?? model.id) === familyId);
+}
 
 export function motionCost(modelId: string): number {
   return MOTION_CONTROL.models.find((m) => m.id === modelId)?.credits ?? 0;

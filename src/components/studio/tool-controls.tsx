@@ -1,6 +1,6 @@
 import { Switch } from "@/components/ui/switch";
 import { useI18n } from "@/lib/i18n";
-import { MOTION_CONTROL } from "@/lib/studio";
+import { MOTION_CONTROL, videoModelLabel } from "@/lib/studio";
 import { useStudio } from "./store";
 
 export function MaintenanceNotice() {
@@ -22,7 +22,7 @@ function Control({ name, enabled, onChange }: { name: string; enabled: boolean; 
 }
 
 export function ToolMaintenanceControls() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { genjutsuEnabled, motionEnabled, motionModels, setGenjutsuEnabled, setMotionEnabled, setMotionModelEnabled } = useStudio();
   return (
     <>
@@ -30,7 +30,7 @@ export function ToolMaintenanceControls() {
         <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
           <Control name={t("nav_motion")} enabled={motionEnabled} onChange={setMotionEnabled} />
           <p className="text-xs text-muted-foreground">{t("model")}</p>
-          {MOTION_CONTROL.models.map((model) => <Control key={model.id} name={model.name} enabled={motionModels[model.id] === true} onChange={(enabled) => setMotionModelEnabled(model.id, enabled)} />)}
+          {MOTION_CONTROL.models.map((model) => <Control key={model.id} name={videoModelLabel(model, lang)} enabled={motionModels[model.id] === true} onChange={(enabled) => setMotionModelEnabled(model.id, enabled)} />)}
         </div>
     </>
   );

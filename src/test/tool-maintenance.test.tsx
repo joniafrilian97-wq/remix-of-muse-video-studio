@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { StudioProvider, useStudio } from "@/components/studio/store";
 import { ToolMaintenanceControls } from "@/components/studio/tool-controls";
-import { MOTION_CONTROL } from "@/lib/studio";
+import { MOTION_CONTROL, videoModelLabel } from "@/lib/studio";
 
 function State() {
   const { genjutsuEnabled, motionEnabled, motionModels } = useStudio();
@@ -32,7 +32,7 @@ describe("tool maintenance", () => {
     expect(tool).toHaveAttribute("aria-checked", "true");
   });
 
-  it.each(MOTION_CONTROL.models.map((model) => [model.id, model.name] as const))("%s can be disabled without disabling other models", (id, name) => {
+  it.each(MOTION_CONTROL.models.map((model) => [model.id, videoModelLabel(model, "id")] as const))("%s can be disabled without disabling other models", (id, name) => {
     setup();
     fireEvent.click(screen.getByRole("switch", { name: `Aktifkan atau matikan ${name}` }));
     const state = JSON.parse(screen.getByTestId("state").textContent!);

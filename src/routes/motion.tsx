@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Check } from "lucide-react";
-import { PageHeader } from "@/components/studio/app-shell";
+import { PageHeader, FilterChips } from "@/components/studio/app-shell";
 import { PromptBox, References, probeVideo } from "@/components/studio/generator";
 import { Button } from "@/components/ui/button";
-import { MOTION_CONTROL, motionCost, pickSingle, videoLengthOk, type UserAsset } from "@/lib/studio";
+import { MOTION_CONTROL, motionCost, motionFamily, pickSingle, videoLengthOk, videoModelLabel, type UserAsset } from "@/lib/studio";
 import { useI18n } from "@/lib/i18n";
 import { useStudio } from "@/components/studio/store";
 import { MaintenanceNotice } from "@/components/studio/tool-controls";
@@ -22,8 +22,17 @@ function Motion() {
   const [video, setVideo] = useState<UserAsset | null>(null);
   const [image, setImage] = useState<UserAsset | null>(null);
   const [modelId, setModelId] = useState<string>(MOTION_CONTROL.models[0]!.id);
-  const activeModelId = motionModels[modelId] === true ? modelId : MOTION_CONTROL.models.find((model) => motionModels[model.id] === true)?.id ?? null;
-  const maintenance = !motionEnabled || activeModelId === null;
+  const [family, setFamily] = useState("all");
+  const shown = motionFamily(family);
+  const activeModel = shown.find((m) => m.id === modelId && motionModels[m.id] === true) ?? shown.find((m) => motionModels[m.id] === true);
+  const activeModelId = activeModel?.id ?? null;
+  const maintenance = !motionEnabled || !MOTION_CONTROL.models.some((m) => motionModels[m.id] === true);
+  const unavailable = maintenance || activeModelId === null;
+  const filterModels = (id: string) => {
+    setFamily(id);
+    const members = motionFamily(id);
+    if (!members.some((m) => m.id === modelId)) setModelId((members.find((m) => motionModels[m.id] === true) ?? members[0]!).id);
+  };
 
   // One reference video only: a newly added one replaces the current one.
   const onVideo = async (list: UserAsset[]) => {
@@ -50,15 +59,13 @@ function Motion() {
       {maintenance && <MaintenanceNotice />}
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">
-          <References title={t("gj_video")} hint={t("gj_video_hint", { n: MOTION_CONTROL.maxVideoSeconds })} refs={video ? [video] : []} setRefs={onVideo} accept={["video"]} videoImportMaxSeconds={MOTION_CONTROL.maxVideoSeconds} />
-          <References title={t("mc_image")} hint={t("mc_image_hint")} refs={image ? [image] : []} setRefs={onImage} accept={["image"]} previewable />
-          <PromptBox prompt={prompt} setPrompt={setPrompt} max={MOTION_CONTROL.maxPromptChars} />
-        </div>
-        <aside className="flex h-fit flex-col gap-5 rounded-2xl border border-border bg-card p-5">
           <div>
             <p className="mb-2 text-xs text-muted-foreground">{t("model")}</p>
-            <div className="flex flex-col gap-2">
-              {MOTION_CONTROL.models.map((m) => (
+            <div className="mb-3">
+              <FilterChips value={family} onChange={filterModels} options={[{ value: "all", label: t("all") }, ...MOTION_CONTROL.models.filter((m) => !m.server).map((m) => ({ value: m.id, label: m.name }))]} />
+            </div>
+            <div className="grid auto-rows-fr gap-3 sm:grid-cols-2">
+              {shown.map((m) => (
                 <button key={m.id} data-testid={`mc-model-${m.id}`} disabled={!motionEnabled || motionModels[m.id] !== true} aria-pressed={!maintenance && m.id === activeModelId} onClick={() => setModelId(m.id)}
                   className={`relative min-w-0 overflow-hidden rounded-xl border p-3 text-start transition-all duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${!maintenance && m.id === activeModelId ? "border-primary bg-primary/10 ring-2 ring-primary ring-inset shadow-md shadow-primary/10" : "border-border hover:border-silver"}`}>
                   {!maintenance && m.id === activeModelId && (
@@ -66,7 +73,7 @@ function Motion() {
                   )}
                   <div className="relative">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
-                    <span className="min-w-0 text-sm font-medium" dir="ltr">{m.name}</span>
+                    <span className="min-w-0 text-sm font-medium">{videoModelLabel(m, lang)}</span>
                     {!maintenance && m.id === activeModelId && (
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold text-primary-foreground shadow-sm">
                         <Check className="h-3 w-3" aria-hidden="true" />{t("model_selected")}
@@ -80,11 +87,16 @@ function Motion() {
               ))}
             </div>
           </div>
-          <div className="border-t border-border pt-4">
-            <div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("est_cost")}</span><span data-testid="mc-cost">{t("n_credits", { n: n(maintenance ? 0 : motionCost(activeModelId!)) })}</span></div>
+          <References title={t("gj_video")} hint={t("gj_video_hint", { n: MOTION_CONTROL.maxVideoSeconds })} refs={video ? [video] : []} setRefs={onVideo} accept={["video"]} videoImportMaxSeconds={MOTION_CONTROL.maxVideoSeconds} />
+          <References title={t("mc_image")} hint={t("mc_image_hint")} refs={image ? [image] : []} setRefs={onImage} accept={["image"]} previewable />
+          <PromptBox prompt={prompt} setPrompt={setPrompt} max={MOTION_CONTROL.maxPromptChars} />
+        </div>
+        <aside className="flex h-fit flex-col gap-5 rounded-2xl border border-border bg-card p-5">
+          <div>
+            <div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("est_cost")}</span><span data-testid="mc-cost">{t("n_credits", { n: n(unavailable ? 0 : motionCost(activeModelId!)) })}</span></div>
             <p className="mt-1 text-xs text-muted-foreground">{t("mc_flat")}</p>
           </div>
-          <Button size="lg" disabled={maintenance || !video || !image || prompt.length > MOTION_CONTROL.maxPromptChars} onClick={() => toast.info(t("not_connected", { name: MOTION_CONTROL.models.find((m) => m.id === activeModelId)?.name ?? MOTION_CONTROL.name }))}>{maintenance ? t("maintenance") : t("generate")}</Button>
+          <Button size="lg" disabled={unavailable || !video || !image || prompt.length > MOTION_CONTROL.maxPromptChars} onClick={() => toast.info(t("not_connected", { name: activeModel ? videoModelLabel(activeModel, lang) : MOTION_CONTROL.name }))}>{unavailable ? t("maintenance") : t("generate")}</Button>
         </aside>
       </div>
     </div>
